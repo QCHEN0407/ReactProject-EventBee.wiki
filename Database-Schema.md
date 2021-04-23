@@ -19,6 +19,8 @@
 | event_date  | datetime  | not null              |
 | location    | string    | not null              |
 | lat_long    | string    |                       |
+| creater_id  | int       | not null, foreign key |
+- `creater_id` references `users` table
 
 ## `tickets`
 | column name | data type | details               |
