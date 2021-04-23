@@ -3,46 +3,61 @@
 ## `users`
 | column name     | data type | details               |
 |-----------------|-----------|-----------------------|
-| user_id         | int       | not null, primary key |
+| id              | int       | not null, primary key |
 | credential      | string    | not null, unique      |
 | hashed_password | string    | not null              |
 | created_at      | datetime  | not null              |
 | updated_at      | datetime  | not null              |
 
-## `posts`
+## `events`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | int       | not null, primary key |
 | title       | string    | not null              |
 | description | string    | not null              |
-| gallery     | array     | not null              |
+| event_img   | string    | not null              |
+| event_date  | datetime  | not null              |
+| location    | string    | not null              |
+
+## `tickets`
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | int       | not null, primary key |
+| event_id    | int       | not null, foreign key |
+| title       | string    | not null, foreign key |
+| price       | float     | not null, foreign key |
+| description | string    | not null              |
+- `event_id` references `events` table
+
+## `registrations`
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | int       | not null, primary key |
 | user_id     | int       | not null, foreign key |
-| activity_id | int       | not null, foreign key |
-| state_id | int       | not null, foreign key |
-| created_at  | datetime  | not null              |
-- `user_id` references `user` table
-- `activity_id` references `activity` table
-- `state_id` references `states` table
+| event_id    | int       | not null, foreign key |
+- `event_id` references `event` table
+- `user_id` references `users` table
 
-## `comments`
+## `bookmarks`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | int       | not null, primary key |
-| content     | text      | not null              |
 | user_id     | int       | not null, foreign key |
-| post_id     | int       | not null, foreign key |
-| created_at  | datetime  | not null              |
-- `user_id` references `user` table
-- `post_id` references `post` table
+| event_id    | int       | not null, foreign key |
+- `event_id` references `event` table
+- `user_id` references `users` table
 
-## `states`
+## `categories`
+| column name  | data type | details               |
+|--------------|-----------|-----------------------|
+| id           | int       | not null, primary key |
+| category_name| int       | not null              |
+
+## `tags`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | int       | not null, primary key |
-| name        | string    | not null              |
-
-## `activity`
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | int       | not null, primary key |
-| name        | string    | not null              |
+| category_id | int       | not null, foreign key |
+| event_id    | int       | not null, foreign key |
+- `event_id` references `event` table
+- `category_id` references `categories` table
