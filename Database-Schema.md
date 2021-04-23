@@ -18,6 +18,7 @@
 | event_img   | string    | not null              |
 | event_date  | datetime  | not null              |
 | location    | string    | not null              |
+| lat_long    | string    |                       |
 
 ## `tickets`
 | column name | data type | details               |
@@ -34,8 +35,9 @@
 |-------------|-----------|-----------------------|
 | id          | int       | not null, primary key |
 | user_id     | int       | not null, foreign key |
-| event_id    | int       | not null, foreign key |
-- `event_id` references `event` table
+| ticket_id   | int       | not null, foreign key |
+| quantity    | int       | not null              |
+- `ticket_id` references `tickets` table
 - `user_id` references `users` table
 
 ## `bookmarks`
