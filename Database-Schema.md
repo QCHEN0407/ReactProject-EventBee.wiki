@@ -61,5 +61,5 @@
 | id          | int       | not null, primary key |
 | category_id | int       | not null, foreign key |
 | event_id    | int       | not null, foreign key |
-- `event_id` references `event` table
+- `event_id` references `events` table
 - `category_id` references `categories` table
