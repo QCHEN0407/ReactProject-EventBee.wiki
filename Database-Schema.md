@@ -19,7 +19,8 @@
 | event_img   | string    | not null              |
 | event_date  | datetime  | not null              |
 | location    | string    | not null              |
-| lat_long    | string    |                       |
+| lat         | decimal   |                       |
+| long        | decimal   |                       |
 | creater_id  | int       | not null, foreign key |
 - `creater_id` references `users` table
 
