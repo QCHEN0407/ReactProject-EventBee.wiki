@@ -11,6 +11,7 @@
 | updated_at      | datetime  | not null              |
 
 ## `events`
+npx sequelize model:generate --name Event --attributes title:string,description:string,event_img:string,event_date:date,location:string,lat:decimal,long:decimal,creater_id:integer
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | int       | not null, primary key |
