@@ -4,7 +4,8 @@
 | column name     | data type | details               |
 |-----------------|-----------|-----------------------|
 | id              | int       | not null, primary key |
-| credential      | string    | not null, unique      |
+| username        | string    | not null, unique      |
+| email           | string    | not null, unique      |
 | hashed_password | string    | not null              |
 | created_at      | datetime  | not null              |
 | updated_at      | datetime  | not null              |
