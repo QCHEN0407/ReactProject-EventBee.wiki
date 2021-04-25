@@ -30,7 +30,7 @@
 | id          | int       | not null, primary key |
 | event_id    | int       | not null, foreign key |
 | title       | string    | not null              |
-| price       | float     | not null              |
+| price       | decimal   | not null              |
 | description | string    | not null              |
 - `event_id` references `events` table
 
