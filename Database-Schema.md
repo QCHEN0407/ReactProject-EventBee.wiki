@@ -57,7 +57,7 @@
 | column name  | data type | details               |
 |--------------|-----------|-----------------------|
 | id           | int       | not null, primary key |
-| category_name| int       | not null              |
+| category_name| string    | not null              |
 
 ## `tags`
 | column name | data type | details               |
